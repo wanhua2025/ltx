@@ -1,0 +1,24 @@
+# Node
+node_modules/
+
+# Go
+backend/server.exe
+backend/server.exe~
+
+# Build output
+frontend/dist/
+
+# Data files (JSON backups)
+data/*.backup-*.json
+
+# Cloudflare Wrangler local state
+cloudflare/.wrangler/
+cloudflare/.tmp/
+
+# Archives / temp files
+*.tar.gz
+*.zip
+
+# OS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,22 @@
+name = "ltxlib-replica"
+main = "src/index.js"
+compatibility_date = "2025-01-01"
+# 静态资源：直接托管前端构建产物，未命中的路径回退到 index.html（等价于 Go 版 NoRoute 的 SPA 回退）
+[assets]
+directory = "../frontend/dist"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+# /api/* 与 /health 必须先经过 Worker，不能被静态资源拦截
+run_worker_first = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "ltxlib"
+# 首次部署前请先执行：npx wrangler d1 create ltxlib
+# 然后把返回的 database_id 填到这里
+database_id = "PLACEHOLDER_REPLACE_WITH_YOUR_D1_ID"
+migrations_dir = "migrations"
+
+[vars]
+# 上游图床 Referer，绕过基础防盗链
+UPSTREAM_REFERER = "https://ltxlib.dpdns.org/"

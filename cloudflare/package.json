@@ -1,0 +1,16 @@
+{
+  "name": "ltxlib-worker",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:init": "node scripts/gen-sql.mjs && wrangler d1 execute ltxlib --local --file=./.tmp/schema.sql && wrangler d1 execute ltxlib --local --file=./.tmp/data.sql",
+    "db:init:remote": "node scripts/gen-sql.mjs && wrangler d1 execute ltxlib --remote --file=./.tmp/schema.sql && wrangler d1 execute ltxlib --remote --file=./.tmp/data.sql"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.1",
+    "wrangler": "^4.0.0"
+  }
+}
