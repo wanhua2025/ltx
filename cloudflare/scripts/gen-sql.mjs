@@ -144,15 +144,14 @@ const metaRows = [
 const urlRows = [...urls].map((u) => `(${q(u)})`);
 
 const data = `-- 自动生成，请勿手改。重新生成：node scripts/gen-sql.mjs
-BEGIN TRANSACTION;
+-- 注意：远程 D1 不允许 BEGIN/COMMIT 事务语句（仅本地 miniflare 支持），
+-- 因此这里不使用显式事务；导入失败时重跑 gen-sql + execute 即可全量重建。
 
 ${emitInserts('items', 'seq, code, code_up, hay, maker, json', itemRows, ITEM_BATCH)}
 ${emitInserts('item_actors', 'item_seq, actor', actorRows)}
 ${emitInserts('item_genres', 'item_seq, genre', genreRows)}
 ${emitInserts('proxy_urls', 'url', urlRows)}
 ${emitInserts('meta', 'key, value', metaRows)}
-
-COMMIT;
 `;
 
 writeFileSync(join(OUT, 'schema.sql'), schema);

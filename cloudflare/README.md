@@ -33,23 +33,36 @@ npm run dev        # http://127.0.0.1:8787
 
 ## 部署到 Cloudflare
 
-需要先登录账号（当前环境未登录，无法代为部署）：
+### 已完成的部署（临时账号）
+
+当前已部署到 Cloudflare **临时预览账号**，线上地址：
+
+```
+https://ltxlib-replica.plume-crepe.workers.dev
+```
+
+- D1 数据库 `ltxlib`：`358d9501-df62-479c-9bd8-311077e199dc`（WNAM，24.6MB）
+- 已导入 9596 条数据，与本地完全一致
+- Worker 版本 ID：`baaa45c5-73bf-413f-9486-b240698ec9e9`
+
+⚠️ **临时账号 60 分钟后失效**，需要长期使用请认领账号：
+打开部署时输出的 Claim URL（`https://dash.cloudflare.com/claim-preview?claimToken=...`）。
+
+### 部署到你自己的账号
 
 ```bash
-# 1. 登录（会打开浏览器授权）
-npx wrangler login
-
-# 2. 创建线上 D1 数据库，复制返回的 database_id
-npx wrangler d1 create ltxlib
-
-# 3. 把 database_id 填进 wrangler.toml 的 [[d1_databases]] 段
-
-# 4. 导入数据到线上库
-npm run db:init:remote
-
-# 5. 部署
+npx wrangler login              # 浏览器授权
+npx wrangler d1 create ltxlib   # 创建数据库
+# 把返回的 database_id 填进 wrangler.toml 的 [[d1_databases]] 段
+npm run db:init:remote          # 导入数据到线上
 npm run deploy
 ```
+
+### 注意事项
+
+**远程 D1 不允许 `BEGIN TRANSACTION` / `COMMIT` 语句**（本地 miniflare 支持）。
+`gen-sql.mjs` 已移除事务包装；若自行改写 SQL 请勿加入事务语句，否则报：
+`To execute a transaction, please use the state.storage.transaction()...`
 
 ## 数据更新
 
